@@ -1,0 +1,64 @@
+/**
+ * @file Queue.h
+ * @brief FIFO red kao jednostruko ulancana lista.
+ *
+ * Template mora biti ceo u headeru. Ako je T pokazivac, red NE brise objekte:
+ * pre unistavanja ih treba izvaditi sa Pop (npr. radi brojaca referenci).
+ * Nije thread-safe: zakljucava pozivalac.
+ */
+#pragma once
+
+#include <new>
+#include <stddef.h>
+
+template <typename T>
+class Queue
+{
+public:
+    Queue() : head_(NULL), tail_(NULL), size_(0) {}
+    ~Queue() { Clear(); }
+    Queue(const Queue&) = delete;
+    Queue& operator=(const Queue&) = delete;
+
+    /** @brief Dodaje na kraj. @return false ako nema memorije. */
+    bool Push(const T& item)
+    {
+        Node* node = new (std::nothrow) Node{ item, NULL };
+        if (node == NULL) return false;
+        if (tail_ != NULL) tail_->next = node;
+        else head_ = node;
+        tail_ = node;
+        ++size_;
+        return true;
+    }
+
+    /** @brief Uklanja prvi element; ako out nije NULL, u njega ga upisuje. */
+    bool Pop(T* out = NULL)
+    {
+        if (head_ == NULL) return false;
+        Node* node = head_;
+        if (out != NULL) *out = node->value;
+        head_ = node->next;
+        if (head_ == NULL) tail_ = NULL;
+        delete node;
+        --size_;
+        return true;
+    }
+
+    /** @brief Prvi element ili NULL ako je red prazan. */
+    T* Front() const { return head_ != NULL ? &head_->value : NULL; }
+    void Clear() { while (Pop()) {} }
+    bool IsEmpty() const { return head_ == NULL; }
+    size_t Size() const { return size_; }
+
+private:
+    struct Node
+    {
+        T value;
+        Node* next;
+    };
+
+    Node* head_;
+    Node* tail_;
+    size_t size_;
+};

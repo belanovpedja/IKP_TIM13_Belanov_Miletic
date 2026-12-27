@@ -36,13 +36,17 @@
     <Import Project="..\IKP.props" />
   </ImportGroup>
   <ItemGroup>
+    <ClInclude Include="CircularBuffer.h" />
     <ClInclude Include="Common.h" />
     <ClInclude Include="Endian.h" />
+    <ClInclude Include="HashMap.h" />
     <ClInclude Include="Protocol.h" />
+    <ClInclude Include="Queue.h" />
     <ClInclude Include="Sync.h" />
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="Common.cpp" />
+    <ClCompile Include="HashMap.cpp" />
     <ClCompile Include="Sync.cpp" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
