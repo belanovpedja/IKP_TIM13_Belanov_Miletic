@@ -66,5 +66,9 @@
     <ClInclude Include="RequestQueue.h" />
     <ClCompile Include="RequestQueue.cpp" />
   </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="TempSender.h" />
+    <ClCompile Include="TempSender.cpp" />
+  </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
 </Project>
