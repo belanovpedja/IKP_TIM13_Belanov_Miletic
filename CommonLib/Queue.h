@@ -48,6 +48,15 @@ public:
     /** @brief Prvi element ili NULL ako je red prazan. */
     T* Front() const { return head_ != NULL ? &head_->value : NULL; }
     void Clear() { while (Pop()) {} }
+
+    /** @brief Prvi element za koji match vraca true, ili NULL. */
+    template <typename F>
+    T* FindFirst(F match) const
+    {
+        for (Node* n = head_; n != NULL; n = n->next)
+            if (match(n->value)) return &n->value;
+        return NULL;
+    }
     bool IsEmpty() const { return head_ == NULL; }
     size_t Size() const { return size_; }
 
