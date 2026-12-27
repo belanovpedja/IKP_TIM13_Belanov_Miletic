@@ -49,24 +49,18 @@
     </ProjectReference>
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="Message.h" />
-    <ClCompile Include="Message.cpp" />
-  </ItemGroup>
-  <ItemGroup>
-    <ClInclude Include="Session.h" />
-    <ClCompile Include="Session.cpp" />
-  </ItemGroup>
-  <ItemGroup>
-    <ClInclude Include="Group.h" />
-    <ClCompile Include="Group.cpp" />
     <ClInclude Include="Broker.h" />
     <ClCompile Include="Broker.cpp" />
-  </ItemGroup>
-  <ItemGroup>
+    <ClInclude Include="Group.h" />
+    <ClCompile Include="Group.cpp" />
+    <ClInclude Include="Message.h" />
+    <ClCompile Include="Message.cpp" />
     <ClInclude Include="RequestQueue.h" />
     <ClCompile Include="RequestQueue.cpp" />
-  </ItemGroup>
-  <ItemGroup>
+    <ClInclude Include="Server.h" />
+    <ClCompile Include="Server.cpp" />
+    <ClInclude Include="Session.h" />
+    <ClCompile Include="Session.cpp" />
     <ClInclude Include="TempSender.h" />
     <ClCompile Include="TempSender.cpp" />
   </ItemGroup>
