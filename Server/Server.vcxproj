@@ -56,5 +56,11 @@
     <ClInclude Include="Session.h" />
     <ClCompile Include="Session.cpp" />
   </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="Group.h" />
+    <ClCompile Include="Group.cpp" />
+    <ClInclude Include="Broker.h" />
+    <ClCompile Include="Broker.cpp" />
+  </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
 </Project>
