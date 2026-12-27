@@ -39,9 +39,11 @@
     <ClInclude Include="Common.h" />
     <ClInclude Include="Endian.h" />
     <ClInclude Include="Protocol.h" />
+    <ClInclude Include="Sync.h" />
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="Common.cpp" />
+    <ClCompile Include="Sync.cpp" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
 </Project>
