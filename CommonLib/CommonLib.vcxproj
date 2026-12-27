@@ -40,6 +40,7 @@
     <ClInclude Include="Common.h" />
     <ClInclude Include="Endian.h" />
     <ClInclude Include="HashMap.h" />
+    <ClInclude Include="Net.h" />
     <ClInclude Include="Protocol.h" />
     <ClInclude Include="Queue.h" />
     <ClInclude Include="Sync.h" />
@@ -47,6 +48,7 @@
   <ItemGroup>
     <ClCompile Include="Common.cpp" />
     <ClCompile Include="HashMap.cpp" />
+    <ClCompile Include="Net.cpp" />
     <ClCompile Include="Sync.cpp" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
