@@ -62,5 +62,9 @@
     <ClInclude Include="Broker.h" />
     <ClCompile Include="Broker.cpp" />
   </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="RequestQueue.h" />
+    <ClCompile Include="RequestQueue.cpp" />
+  </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
 </Project>
