@@ -37,6 +37,8 @@
   </ImportGroup>
   <ItemGroup>
     <ClInclude Include="Common.h" />
+    <ClInclude Include="Endian.h" />
+    <ClInclude Include="Protocol.h" />
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="Common.cpp" />
