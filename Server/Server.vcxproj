@@ -48,5 +48,9 @@
       <Project>{3F6C1B7A-5D2E-4C8B-9A41-7E0D2B6F1A01}</Project>
     </ProjectReference>
   </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="Message.h" />
+    <ClCompile Include="Message.cpp" />
+  </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
 </Project>
