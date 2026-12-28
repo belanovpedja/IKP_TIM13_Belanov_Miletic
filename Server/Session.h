@@ -19,6 +19,7 @@
 #include "Sync.h"
 
 class Session;
+class ThreadPool;
 typedef void (*ReadyCallback)(Session* session, void* context);
 
 class Session
@@ -49,6 +50,8 @@ public:
     char name[MAX_NAME_LENGTH + 1]; /**< prazno dok Connect ne uspe */
 
 private:
+    friend class ThreadPool;
+
     ~Session();
 
     volatile LONG refs_;
@@ -57,6 +60,7 @@ private:
     void* context_;
     CriticalSection lock_; /* ClientQueueLock: poslednji u redosledu zakljucavanja */
     Queue<Message*> queue_;
+    Session* readyNext_; /* intruzivni link u ThreadPool redu; ne alocira pri slanju */
     bool scheduled_;
     bool closed_;
 };

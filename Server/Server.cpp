@@ -49,7 +49,7 @@ DWORD WINAPI Server::AcceptThread(LPVOID parameter)
             return 1;
         }
         SetNoDelay(socket);
-        Session* session = new (std::nothrow) Session(socket, TempSender::Ready, &self->sender_);
+        Session* session = new (std::nothrow) Session(socket, ThreadPool::Ready, &self->sender_);
         if (session == NULL) { closesocket(socket); continue; }
         Connection* connection = new (std::nothrow) Connection{ self, session };
         HANDLE thread = connection ? CreateThread(NULL, 0, ClientThread, connection, 0, NULL) : NULL;

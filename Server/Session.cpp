@@ -6,7 +6,7 @@
 #include <string.h>
 
 Session::Session(SOCKET socket, ReadyCallback ready, void* context)
-    : refs_(1), socket_(socket), ready_(ready), context_(context), scheduled_(false), closed_(false)
+    : refs_(1), socket_(socket), ready_(ready), context_(context), readyNext_(NULL), scheduled_(false), closed_(false)
 {
     name[0] = '\0';
 }

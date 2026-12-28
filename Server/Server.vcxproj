@@ -61,8 +61,8 @@
     <ClCompile Include="Server.cpp" />
     <ClInclude Include="Session.h" />
     <ClCompile Include="Session.cpp" />
-    <ClInclude Include="TempSender.h" />
-    <ClCompile Include="TempSender.cpp" />
+    <ClInclude Include="ThreadPool.h" />
+    <ClCompile Include="ThreadPool.cpp" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
 </Project>

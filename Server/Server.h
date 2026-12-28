@@ -8,7 +8,7 @@
 
 #include "Broker.h"
 #include "RequestQueue.h"
-#include "TempSender.h"
+#include "ThreadPool.h"
 
 class Server
 {
@@ -32,7 +32,7 @@ private:
 
     Broker broker_;
     RequestQueue requests_;
-    TempSender sender_;
+    ThreadPool sender_;
     SOCKET listener_;
     HANDLE acceptThread_;
 };
