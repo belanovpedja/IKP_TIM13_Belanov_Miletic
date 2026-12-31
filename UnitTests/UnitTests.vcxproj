@@ -42,6 +42,10 @@
   </ItemDefinitionGroup>
   <ItemGroup>
     <ClCompile Include="main.cpp" />
+    <ClCompile Include="test_strukture.cpp" />
+    <ClCompile Include="HashMapTests.cpp" />
+    <ClCompile Include="CircularBufferTests.cpp" />
+    <ClCompile Include="QueueTests.cpp" />
     <ClCompile Include="test_server.cpp" />
     <ClCompile Include="test_integration.cpp" />
     <ClCompile Include="test_session.cpp" />
@@ -53,6 +57,8 @@
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="TestFramework.h" />
+    <ClInclude Include="Tests.h" />
+    <ClInclude Include="TestSupport.h" />
   </ItemGroup>
   <ItemDefinitionGroup>
     <ClCompile>

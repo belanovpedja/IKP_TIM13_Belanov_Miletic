@@ -1,10 +1,11 @@
 # Unit i funkcionalni testovi (31.12.2026)
 
-Pokretanje: `x64\Release\UnitTests.exe [deo imena]`. Rezultat: 14/14 u Debug i Release.
+Pokretanje: `x64\Release\UnitTests.exe [deo imena]`. Rezultat: 17/17 u Debug i Release.
 U Debug buildu se proverava i curenje memorije (CRT), osim u ClientLib testu.
 
 | Oblast | Testovi |
 |---|---|
+| HashMap, CircularBuffer, Queue | osnovne operacije (eksercina) |
 | Message | formati okvira, deljenje izmedju redova |
 | Clients/Groups | duplo ime, Join/Leave, brisanje po min ACK, prelivanje, ponovno slanje |
 | RequestQueue | FIFO i blokiranje kad je pun |
