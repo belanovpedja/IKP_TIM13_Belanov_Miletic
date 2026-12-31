@@ -24,10 +24,11 @@ public:
     const uint8_t* Payload() const { return payload_; }
     uint32_t Size() const { return size_; }
     const char* Group() const { return group_; }
-    uint64_t Id() const { return id_; }
+    uint64_t Id() const { return id_; }   /**< za MissedNotice: poslednji propusteni */
+    uint64_t First() const { return first_; } /**< samo MissedNotice: prvi propusteni */
 
 private:
-    Message() : refs_(1), type_(0), size_(0), id_(0), payload_(NULL) { group_[0] = '\0'; }
+    Message() : refs_(1), type_(0), size_(0), id_(0), first_(0), payload_(NULL) { group_[0] = '\0'; }
     ~Message() { delete[] payload_; }
     static Message* Allocate(uint16_t type, uint32_t size);
 
@@ -35,6 +36,7 @@ private:
     uint16_t type_;
     uint32_t size_;
     uint64_t id_;
+    uint64_t first_;
     char group_[MAX_NAME_LENGTH + 1];
     uint8_t* payload_;
 };
