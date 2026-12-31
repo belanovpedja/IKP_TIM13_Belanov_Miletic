@@ -58,10 +58,16 @@ void Session::ReplaceWithNotice(const char* group, uint64_t id)
         return m->Type() == MSG_DELIVER && m->Id() == id && strcmp(m->Group(), group) == 0;
     });
     if (slot == NULL) return;
-    Message* notice = Message::Missed(group, id, id);
+    Message** previous = queue_.FindFirst([group, id](Message* m) {
+        return m->Type() == MSG_MISSED_NOTICE && m->Id() + 1 == id && strcmp(m->Group(), group) == 0;
+    });
+    Message* notice = Message::Missed(group, previous != NULL ? (*previous)->First() : id, id);
     if (notice == NULL) return;
     (*slot)->Release();
-    *slot = notice;
+    if (previous == NULL) { *slot = notice; return; }
+    (*previous)->Release();
+    *previous = notice;
+    queue_.Erase(slot);
 }
 
 void Session::Close()

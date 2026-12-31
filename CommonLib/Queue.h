@@ -49,6 +49,23 @@ public:
     T* Front() const { return head_ != NULL ? &head_->value : NULL; }
     void Clear() { while (Pop()) {} }
 
+    /** @brief Uklanja element na adresi slot (dobijenoj od FindFirst). O(n). */
+    bool Erase(const T* slot)
+    {
+        Node* previous = NULL;
+        for (Node* n = head_; n != NULL; previous = n, n = n->next)
+        {
+            if (&n->value != slot) continue;
+            if (previous != NULL) previous->next = n->next;
+            else head_ = n->next;
+            if (tail_ == n) tail_ = previous;
+            delete n;
+            --size_;
+            return true;
+        }
+        return false;
+    }
+
     /** @brief Prvi element za koji match vraca true, ili NULL. */
     template <typename F>
     T* FindFirst(F match) const

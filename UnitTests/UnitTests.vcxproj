@@ -42,17 +42,37 @@
   </ItemDefinitionGroup>
   <ItemGroup>
     <ClCompile Include="main.cpp" />
+    <ClCompile Include="test_strukture.cpp" />
     <ClCompile Include="HashMapTests.cpp" />
     <ClCompile Include="CircularBufferTests.cpp" />
     <ClCompile Include="QueueTests.cpp" />
+    <ClCompile Include="test_server.cpp" />
+    <ClCompile Include="test_integration.cpp" />
+    <ClCompile Include="test_session.cpp" />
+    <ClCompile Include="..\Server\Broker.cpp" />
+    <ClCompile Include="..\Server\Group.cpp" />
+    <ClCompile Include="..\Server\Message.cpp" />
+    <ClCompile Include="..\Server\RequestQueue.cpp" />
+    <ClCompile Include="..\Server\Session.cpp" />
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="TestFramework.h" />
     <ClInclude Include="Tests.h" />
     <ClInclude Include="TestSupport.h" />
   </ItemGroup>
+  <ItemDefinitionGroup>
+    <ClCompile>
+      <AdditionalIncludeDirectories>$(IKPRoot)Server;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+    </ClCompile>
+  </ItemDefinitionGroup>
   <ItemGroup>
     <ProjectReference Include="..\CommonLib\CommonLib.vcxproj">
       <Project>{3F6C1B7A-5D2E-4C8B-9A41-7E0D2B6F1A01}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\ClientLib\ClientLib.vcxproj" />
+    <!-- Server.exe mora da postoji pre integracionih testova (ne linkuje se) -->
+    <ProjectReference Include="..\Server\Server.vcxproj">
+      <LinkLibraryDependencies>false</LinkLibraryDependencies>
     </ProjectReference>
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />

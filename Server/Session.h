@@ -39,6 +39,8 @@ public:
     Message* Next();
     /**
      * @brief Ako isporuka (group, id) jos ceka u redu, menja je obavestenjem o propustanju.
+     * Ako u redu vec ceka obavestenje za grupu koje se zavrsava sa id - 1, ono se prosiruje,
+     * pa red sporog klijenta ne raste sa svakim prelivanjem.
      */
     void ReplaceWithNotice(const char* group, uint64_t id);
     /** @brief Prazni red i odbija nove poruke. */

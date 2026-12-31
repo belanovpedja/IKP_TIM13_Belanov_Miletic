@@ -53,6 +53,10 @@ Message* Message::Missed(const char* group, uint64_t first, uint64_t last)
     memcpy(m->payload_, name, n);
     PutU64BE(m->payload_ + n, first);
     PutU64BE(m->payload_ + n + 8, last);
+    memcpy(m->group_, group, n - 1);
+    m->group_[n - 1] = '\0';
+    m->first_ = first;
+    m->id_ = last;
     return m;
 }
 
